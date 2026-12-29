@@ -1017,10 +1017,14 @@ def fail_under(coverage_report: CoverageReport, min_coverage: float):
         )
 
 
-def fail_compare(coverage_report: CoverageReport, compare_path: Path):
+def fail_compare(
+    coverage_report: CoverageReport,
+    compare_path: Path,
+    output_format: OutputFormat = OutputFormat.STRING_TABLE,
+):
     compare_report = read_coverage_report(compare_path)
 
-    diff = compare_reports(coverage_report, compare_report)
+    diff = compare_reports(coverage_report, compare_report, output_format)
 
     if diff.after.coverage < diff.before.coverage:
         raise RuntimeError(
@@ -1067,7 +1071,7 @@ def do_compute(
         fail_under(coverage_report, cov_fail_under)
 
     if cov_fail_compare is not None:
-        fail_compare(coverage_report, cov_fail_compare)
+        fail_compare(coverage_report, cov_fail_compare, output_format)
 
     return coverage_report
 
